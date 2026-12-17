@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="cl.duoc.cineverde.controller.MainController"
+            prefWidth="940" prefHeight="620">
+    <top>
+        <VBox styleClass="header-bar" spacing="4">
+            <Label text="Video Club CineVerde" styleClass="header-title"/>
+            <Label text="Gestión de películas y series (H2 en modo MySQL)" styleClass="header-subtitle"/>
+        </VBox>
+    </top>
+
+    <left>
+        <VBox spacing="10" prefWidth="290" styleClass="card">
+            <BorderPane.margin>
+                <Insets top="14" right="8" bottom="10" left="14"/>
+            </BorderPane.margin>
+            <Label text="Formulario de Título" style="-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #14532d;"/>
+
+            <Label text="Tipo:"/>
+            <ComboBox fx:id="cmbTipo" promptText="Seleccione tipo" maxWidth="Infinity"/>
+
+            <Label text="Título:"/>
+            <TextField fx:id="txtTitulo" promptText="Nombre del título"/>
+
+            <Label text="Copias (0 a 30):"/>
+            <TextField fx:id="txtCopias" promptText="Ej: 5"/>
+
+            <Label text="Duración (min):"/>
+            <TextField fx:id="txtDuracion" promptText="Ej: 120"/>
+
+            <Separator/>
+            <Label text="Datos de Película" style="-fx-font-weight: bold;"/>
+            <TextField fx:id="txtGenero" promptText="Género"/>
+            <CheckBox fx:id="chkEstreno" text="Es estreno (+30%)"/>
+            <CheckBox fx:id="chkPromocion" text="En promoción"/>
+
+            <Separator/>
+            <Label text="Datos de Serie" style="-fx-font-weight: bold;"/>
+            <CheckBox fx:id="chkPackCompleto" text="Pack completo (+15%)"/>
+
+            <HBox spacing="8" alignment="CENTER_RIGHT">
+                <VBox.margin>
+                    <Insets top="10"/>
+                </VBox.margin>
+                <Button fx:id="btnCancelar" text="Cancelar" onAction="#onCancelar" styleClass="btn-secondary"/>
+                <Button fx:id="btnRegistrar" text="Registrar" onAction="#onRegistrar" styleClass="btn-primary"/>
+            </HBox>
+        </VBox>
+    </left>
+
+    <center>
+        <VBox spacing="10">
+            <BorderPane.margin>
+                <Insets top="14" right="14" bottom="10" left="8"/>
+            </BorderPane.margin>
+
+            <HBox spacing="10" alignment="CENTER_LEFT" styleClass="card">
+                <TextField fx:id="txtBuscar" promptText="Buscar por título o ID..." HBox.hgrow="ALWAYS"/>
+                <ComboBox fx:id="cmbFiltroTipo" prefWidth="130"/>
+                <Button text="Editar" onAction="#onEditar" styleClass="btn-secondary"/>
+                <Button text="Eliminar" onAction="#onEliminar" styleClass="btn-danger"/>
+            </HBox>
+
+            <HBox spacing="10">
+                <VBox styleClass="card" HBox.hgrow="ALWAYS">
+                    <Label text="TÍTULOS REGISTRADOS" styleClass="kpi-label"/>
+                    <Label fx:id="lblTotalTitulos" text="0" styleClass="kpi-value"/>
+                </VBox>
+                <VBox styleClass="card" HBox.hgrow="ALWAYS">
+                    <Label text="COSTO ARRIENDO TOTAL" styleClass="kpi-label"/>
+                    <Label fx:id="lblSumaCostos" text="\$0" styleClass="kpi-value"/>
+                </VBox>
+            </HBox>
+
+            <TableView fx:id="tablaContenidos" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colId" text="ID" prefWidth="55"/>
+                    <TableColumn fx:id="colTipo" text="Tipo" prefWidth="90"/>
+                    <TableColumn fx:id="colTitulo" text="Título" prefWidth="210"/>
+                    <TableColumn fx:id="colCopias" text="Copias" prefWidth="70"/>
+                    <TableColumn fx:id="colDuracion" text="Duración" prefWidth="85"/>
+                    <TableColumn fx:id="colCosto" text="Costo Arriendo" prefWidth="115"/>
+                </columns>
+            </TableView>
+        </VBox>
+    </center>
+
+    <bottom>
+        <HBox style="-fx-padding: 6 14 10 14;">
+            <Label fx:id="lblMensaje" text="Listo." styleClass="status-bar"/>
+        </HBox>
+    </bottom>
+</BorderPane>
